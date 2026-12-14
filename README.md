@@ -1,1 +1,27 @@
-# Scenering-Marketer
+# Scenering Marketer
+
+An original browser-based prototype for organizing brands and preparing video promotions. The brand list starts empty. Create a brand, enter its YouTube and TikTok channel URLs, and click Save channels. Saving stays on the setup screen; click a saved channel only when ready to choose a video. Then select social destinations and review suggested post text. Social account and Page names and URLs are stored as unverified reminders; they are not connected accounts. Each brand can have its own templates, and reviewed drafts can be saved per video. Use Copy post and Open destination to post manually.
+
+## Run the app
+
+Open `index.html` or run `python3 -m http.server 8000` and visit the local address. Brand, channel and video data is saved in the current browser's local storage. Clearing browser data removes it. There is no account, backup or sync.
+
+## Import videos from your browser
+
+1. Download `scenering-marketer-extension.zip` from the app’s **How to import videos** screen and unzip it, or run `python3 build_extension.py` locally. In Chrome or Edge, open the extensions page, enable developer mode, choose **Load unpacked**, and select the unzipped folder (or the generated `extension-build` folder).
+2. Open a YouTube or TikTok channel or individual video. Scroll until the videos you want are visible, then click the Scenering Marketer extension and **Import visible videos**.
+3. In the extension's app screen, choose the correct brand and confirm import. If you have not created a brand in the extension app yet, create one first; the pending import will wait. Save the corresponding channel URL if you have not done so already. Imported video links are available under that channel. Only titles and links visible on the current page are collected; descriptions are available only when exposed by the current video page. Some video cards may not be detected. You can add links manually.
+
+The extension accesses a page only when explicitly invoked, through `activeTab` and `scripting`, and stores imported information temporarily until the import screen opens. It does not read saved browser passwords. The extension's data is separate from the regular website's data because browser storage is isolated by origin; set up brands in the extension app for extension imports. Platform layout changes or login/security checks may prevent importing.
+
+## Facebook Page selection (experimental)
+
+In the installed extension, open Scenering Marketer and create your brand there. Click the extension icon and choose **Open Facebook Pages**. Log in to Facebook in your browser if needed and open your Pages list. When the list is visible, click the extension icon and **Find visible Facebook Pages**. Review the detected names and addresses, explicitly select the correct brand and Page, and save. This is an experimental scan of links visible in the page, not a verified list of Pages you administer; Facebook layout, language, permissions and security challenges can prevent it working. Check every suggestion. It has not yet been tested on a live Facebook account. Your browser handles your credentials; the extension does not read saved passwords. It does not post anything.
+
+## Important limitations
+
+Automatic social login, browser profile selection, verifying or switching a Facebook Page, automatic publishing, fetching entire channels, and account connection are **not implemented**. The experimental Facebook Page scanner only proposes unverified visible links for the user to review. The Publish button is deliberately disabled. The browser cannot disclose its saved passwords or account chooser to this app. When platform automation is added it must verify the destination and ask for approval, stop for login or security challenges, and handle errors safely. Templates can be edited per brand, and social draft edits are saved locally when you select Save review. Copying uses the browser clipboard and may require a secure context (HTTPS or localhost) and permission. Instagram normally requires an image and a maintained bio link. The app cannot guarantee that any platform permits or supports automated posting.
+
+## Rights
+
+The previous BrightBean import was removed. This prototype contains original project code rather than BrightBean or Blog2Social source. See `LICENSE`. This is not legal advice; platform names and trademarks belong to their owners. Check platform terms and future dependencies before distribution or sale.
