@@ -1,1 +1,109 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{font:14px system-ui;width:300px;padding:14px;color:#20352f}h1{font-size:20px}p{line-height:1.5;color:#60776d}button{background:#207e68;color:white;border:0;border-radius:8px;padding:12px;cursor:pointer;width:100%;font-weight:bold}.secondary{margin-top:8px;background:#edf4ef;color:#346f5d}#status{color:#a04435}</style></head><body><h1>Scenering Marketer</h1><p>Open a YouTube or TikTok channel or video. Import the videos visible on the page, then choose the correct brand.</p><button id="select">Import visible videos</button><button id="facebook" class="secondary">1. Open Facebook Pages</button><button id="find-pages" class="secondary">2. Find visible Facebook Pages</button><button id="open" class="secondary">Open Scenering Marketer</button><p id="status" role="status"></p><script src="popup.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      width: 328px;
+      padding: 16px;
+      background: #141619;
+      color: #f3f4f6;
+      font: 13px/1.5 "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid #2c313a;
+    }
+    .brand svg { flex-shrink: 0; display: block; }
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f9fafb;
+    }
+    .brand-title b { color: #f5c518; }
+    .brand-sub {
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 1px;
+    }
+    .intro {
+      margin: 0 0 14px;
+      color: #b8bec8;
+      font-size: 12.5px;
+      line-height: 1.5;
+      background: #1b1e23;
+      border: 1px solid #2c313a;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    button {
+      width: 100%;
+      border-radius: 9px;
+      padding: 11px 14px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+    }
+    button:active { transform: translateY(1px); }
+    #select {
+      background: #f5c518;
+      color: #141619;
+    }
+    #select:hover { background: #ffd43b; }
+    .secondary {
+      margin-top: 8px;
+      background: #22262d;
+      color: #f3f4f6;
+      border-color: #383e49;
+    }
+    .secondary:hover {
+      background: #2b3038;
+      border-color: #f5c518;
+      color: #ffd43b;
+    }
+    .divider {
+      height: 1px;
+      background: #2c313a;
+      margin: 12px 0 4px;
+    }
+    #status {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: #fbbf24;
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" width="34" height="34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="37" height="37" rx="10" fill="#181a1f" stroke="#f5c518" stroke-width="2"/>
+      <path d="M6 11H10M6 17H9M6 23H9M6 29H10M30 11H34M31 17H34M31 23H34M30 29H34" stroke="#525866" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="20" cy="20" r="9.5" stroke="#f5c518" stroke-width="2.6"/>
+      <path d="M17.5 15.6L25.2 20L17.5 24.4V15.6Z" fill="#f5c518"/>
+    </svg>
+    <div>
+      <div class="brand-title">Scenering <b>Marketer</b></div>
+      <div class="brand-sub">Browser companion for fast posting</div>
+    </div>
+  </div>
+  <p class="intro">Open a YouTube or TikTok channel or video to import visible clips, or open your Facebook Pages list to remember Pages automatically.</p>
+  <button id="select" type="button">Import visible videos</button>
+  <button id="facebook" class="secondary" type="button">1. Open Facebook Pages</button>
+  <button id="find-pages" class="secondary" type="button">2. Find visible Facebook Pages</button>
+  <div class="divider"></div>
+  <button id="open" class="secondary" type="button">Open Scenering Marketer</button>
+  <p id="status" role="status"></p>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "scenering-marketer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -e \"console.log('Static site ready')\"",
+    "lint": "node --check server.js && node --check app.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.9.0",
+    "express": "^4.21.2",
+    "jszip": "^3.10.2"
+  }
+}

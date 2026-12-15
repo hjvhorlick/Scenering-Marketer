@@ -1,1 +1,22 @@
-{"manifest_version":3,"name":"Scenering Marketer","version":"0.1.0","description":"Prepare promotional drafts from the video you are viewing.","permissions":["activeTab","scripting","storage"],"action":{"default_title":"Promote this video","default_popup":"popup.html"}}
+{
+  "manifest_version": 3,
+  "name": "Scenering Marketer",
+  "version": "0.2.0",
+  "description": "Fetch channel videos and auto-fill promotional posts on your social pages.",
+  "permissions": ["activeTab", "scripting", "storage", "tabs"],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://www.tiktok.com/*",
+    "https://tiktok.com/*",
+    "https://www.facebook.com/*",
+    "https://facebook.com/*",
+    "https://www.instagram.com/*",
+    "https://www.linkedin.com/*",
+    "https://x.com/*",
+    "https://twitter.com/*"
+  ],
+  "action": {
+    "default_title": "Promote this video",
+    "default_popup": "popup.html"
+  }
+}

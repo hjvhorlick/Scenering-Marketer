@@ -1,0 +1,6 @@
+{
+  "name": "Scenering Marketer",
+  "description": "Organize brands, manage YouTube and TikTok channels, and prepare social media video promotions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
