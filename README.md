@@ -4,7 +4,13 @@ An original browser-based prototype for organizing brands and preparing video pr
 
 ## Run the app
 
-Open `index.html` or run `python3 -m http.server 8000` and visit the local address. Brand, channel and video data is saved in the current browser's local storage. Clearing browser data removes it. There is no account, backup or sync.
+Run `npm install` followed by `npm start` and open the local address shown in the terminal. The Node server is required for AI generation and the video-fetching routes. Brand, channel and video data is saved in the current browser's local storage. Clearing browser data removes it.
+
+## Gemini API key
+
+Open **Settings** at the top of the app, paste your Gemini API key, and click **Save API key**. You can replace or remove it there. Saving does not check the key; try generating a post to test it. The key is stored in browser local storage, separate from brand backups, and is sent in a request header to this app's backend when generating content. The backend uses it for that request and does not save it; it then calls Gemini. Use HTTPS (or localhost) for the app. Browser local storage is not a password vault: anyone with access to the browser profile or scripts running in the app can potentially read the key. The extension and regular web app have separate storage, so set the key in the one you use. A server-side `GEMINI_API_KEY` remains an optional fallback when no browser key is configured. Never commit a real key or put it in a URL.
+
+Run `node --test tests/gemini-settings.test.mjs` to check the API key request handling without making a Gemini call.
 
 ## Import videos from your browser
 

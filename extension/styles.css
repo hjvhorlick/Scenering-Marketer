@@ -119,6 +119,7 @@ header {
 .top-action {
   display: flex;
   align-items: center;
+  gap: 8px;
   flex-shrink: 0;
 }
 
@@ -1021,3 +1022,30 @@ footer span {
     transition: none !important;
   }
 }
+
+@media (max-width: 420px) {
+  #nav-add-brand { display: none; }
+}
+
+/* Make the saved API-key state unmissable without exposing the key by default. */
+.key-status {
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 18px 20px;
+  background: var(--surface-2);
+}
+.key-status[data-state="saved"] {
+  border-color: var(--success-border);
+  background: var(--success-bg);
+}
+.key-status[data-state="saved"] strong { color: var(--success-text); }
+.key-status[data-state="error"] {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+}
+.key-status strong { display: block; font-size: 17px; }
+.key-status p { margin: 6px 0; color: var(--text-soft); }
+.key-saved-value { display: block; margin-top: 10px; font-family: var(--font-mono); overflow-wrap: anywhere; }
+.key-saved-value[hidden] { display: none; }
+.key-reveal-actions { margin-top: 10px; }
+.key-feedback { color: var(--success-text); font-weight: 600; margin-top: 16px; }

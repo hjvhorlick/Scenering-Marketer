@@ -148,9 +148,18 @@ async function generateSocialWithGemini(payload){
   if(isExtension&&!base){
     throw new Error('Download the latest browser extension from the web app so it links to your Gemini backend.');
   }
+  let apiKey='';
+  try{apiKey=localStorage.getItem('scenering-gemini-api-key')||''}catch{throw new Error('Cannot read the saved API key. Check browser storage settings.')}
+  const headers={'Content-Type':'application/json'};
+  if(apiKey){
+    const target=new URL(endpoint,location.href);
+    const local=target.hostname==='localhost'||target.hostname==='127.0.0.1'||target.hostname==='[::1]';
+    if(target.protocol!=='https:'&&!(target.protocol==='http:'&&local))throw new Error('For security, use HTTPS to send your Gemini API key (HTTP is allowed only on localhost).');
+    headers['X-Gemini-Api-Key']=apiKey;
+  }
   const res=await fetch(endpoint,{
     method:'POST',
-    headers:{'Content-Type':'application/json'},
+    headers,
     body:JSON.stringify(payload)
   });
   const out=await res.json().catch(()=>({}));
@@ -833,6 +842,51 @@ function exportBrandsBackup(){
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+function settingsScreen(){
+  breadcrumbs([['Brands',()=>show('home')],['Settings']]);
+  const v=$('view');
+  v.replaceChildren(title('APP SETTINGS','Gemini API key','Add your own key to generate AI content.'));
+  let revealed=false;
+  const savedHeading=node('strong'),savedDetail=node('p'),savedValue=node('code',{class:'key-saved-value'});
+  const savedBox=node('div',{class:'key-status','aria-live':'polite'},[savedHeading,savedDetail,savedValue]);
+  const status=node('p',{class:'key-feedback','aria-live':'polite'});
+  const input=field('New or replacement Gemini API key','','Paste your Gemini API key','password');
+  input.input.autocomplete='off';input.input.spellcheck=false;input.input.maxLength=512;
+  const showInput=button('Show typed key',()=>{
+    const visible=input.input.type==='password';input.input.type=visible?'text':'password';
+    showInput.textContent=visible?'Hide typed key':'Show typed key';showInput.setAttribute('aria-pressed',String(visible));
+  },'btn secondary sm');
+  showInput.setAttribute('aria-pressed','false');
+  const revealButton=button('Show saved key',()=>{revealed=!revealed;refreshSavedKey()},'btn secondary sm');
+  const removeButton=button('Remove saved key',()=>{try{localStorage.removeItem('scenering-gemini-api-key');input.input.value='';revealed=false;refreshSavedKey();status.textContent='The saved key was removed from this browser.'}catch{status.textContent='Could not remove the key. Check browser storage settings.'}},'btn secondary');
+  function refreshSavedKey(){
+    try{
+      const key=localStorage.getItem('scenering-gemini-api-key')||'';
+      savedBox.dataset.state=key?'saved':'empty';
+      savedHeading.textContent=key?'✓ API key saved':'No API key saved';
+      savedDetail.textContent=key?'Saved in this browser. Its validity has not been checked with Gemini.':'Paste your Gemini API key below and select Save API key.';
+      savedValue.textContent=key?(revealed?key:(key.length>4?'••••••••'+key.slice(-4):'••••')):'';
+      savedValue.hidden=!key;
+      revealButton.hidden=!key;removeButton.disabled=!key;
+      revealButton.textContent=revealed?'Hide saved key':'Show saved key';
+      revealButton.setAttribute('aria-pressed',String(revealed));
+    }catch{
+      savedBox.dataset.state='error';savedHeading.textContent='Browser storage unavailable';
+      savedDetail.textContent='The saved key could not be read. Check browser storage settings.';
+      savedValue.hidden=true;revealButton.hidden=true;removeButton.disabled=true;
+    }
+  }
+  const help=node('p',{class:'help',text:'Saved only in this browser on this device, not in brand backups. The web app and browser extension have separate settings. When you generate a post, the key is sent to this app’s backend over HTTPS (or localhost) and then to Gemini. Anyone with access to this browser profile or its scripts may be able to read it.'});
+  const form=node('form',{class:'card form-card'});
+  form.append(savedBox,node('div',{class:'actions key-reveal-actions'},[revealButton]),input.box,node('div',{class:'actions key-reveal-actions'},[showInput]),help,node('div',{class:'actions'},[node('button',{type:'submit',class:'btn',text:'Save API key'}),removeButton,button('Back',()=>show('home'),'btn secondary')]),status);
+  form.onsubmit=e=>{
+    e.preventDefault();const value=input.input.value.trim();
+    if(!value){status.textContent='Paste your Gemini API key first.';return}
+    if(!/^[\x21-\x7e]+$/.test(value)||value.length>512){status.textContent='The key cannot contain spaces or line breaks.';return}
+    try{localStorage.setItem('scenering-gemini-api-key',value);input.input.value='';input.input.type='password';showInput.textContent='Show typed key';showInput.setAttribute('aria-pressed','false');revealed=false;refreshSavedKey();status.textContent='Saved successfully. Generate a post to test whether Gemini accepts the key.'}catch{status.textContent='Could not save the key. Check browser storage settings.'}
+  };
+  refreshSavedKey();v.append(form);
+}
 function brandHome(){
   brandId=null;
   breadcrumbs([['Brands']]);
@@ -1261,12 +1315,13 @@ function render(){
   const nb=$('nav-brands'),ne=$('nav-extension');
   if(nb)nb.classList.toggle('active',view==='home'||view==='brand'||view==='videos'||view==='social'||view==='accounts'||view==='templates');
   if(ne)ne.classList.toggle('active',view==='extensionInstall');
-  if(view==='home')brandHome();else if(view==='add')addBrand();else if(view==='brand')brandScreen();else if(view==='channel')channelScreen();else if(view==='videos')videosScreen();else if(view==='addVideo')addVideo();else if(view==='importHelp')importHelpScreen();else if(view==='extensionInstall')extensionInstallScreen();else if(view==='accounts')accountsScreen();else if(view==='templates')templatesScreen();else if(view==='social')socialScreen();
+  if(view==='home')brandHome();else if(view==='add')addBrand();else if(view==='brand')brandScreen();else if(view==='channel')channelScreen();else if(view==='videos')videosScreen();else if(view==='addVideo')addVideo();else if(view==='importHelp')importHelpScreen();else if(view==='extensionInstall')extensionInstallScreen();else if(view==='accounts')accountsScreen();else if(view==='templates')templatesScreen();else if(view==='social')socialScreen();else if(view==='settings')settingsScreen();
   if(view==='home'){renderPendingImport();renderPendingFacebookPages()}
 }
 $('home').onclick=()=>show('home');
 if($('nav-brands'))$('nav-brands').onclick=()=>show('home');
 if($('nav-extension'))$('nav-extension').onclick=()=>show('extensionInstall');
+if($('nav-settings'))$('nav-settings').onclick=()=>show('settings');
 if($('nav-add-brand'))$('nav-add-brand').onclick=()=>show('add');
 render();
 // Imported links remain pending until the user chooses a brand and confirms.
