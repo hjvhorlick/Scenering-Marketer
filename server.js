@@ -142,7 +142,9 @@ function extractVideoIdFromUrl(u) {
 app.use(express.json({ limit: '1mb' }));
 
 let geminiClient = null;
-function getGeminiClient() {
+function getGeminiClient(requestKey) {
+  // User-provided keys are scoped to this request and are never retained by the server.
+  if (requestKey) return new GoogleGenAI({ apiKey: requestKey, httpOptions: { headers: { 'User-Agent': 'aistudio-build' } } });
   const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
   if (!apiKey) return null;
   if (!geminiClient) {
@@ -199,14 +201,14 @@ function mapGeminiError(err) {
     return {
       status: status === 400 ? 400 : 403,
       error:
-        'Gemini API access was rejected. Please check or select your Gemini API key in Settings > Secrets.',
+        'Gemini API access was rejected. Please check your API key in Settings.',
     };
   }
   if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(msg)) {
     return {
       status: 429,
       error:
-        'Gemini API quota limit reached. Please try again shortly or check your billing-enabled key in Settings > Secrets.',
+        'Gemini API quota limit reached. Please try again shortly or check your API account quota.',
     };
   }
   if (status === 404 || /NOT_FOUND/i.test(msg)) {
@@ -234,7 +236,7 @@ app.options('/api/social/generate', (req, res) => {
   if (origin.startsWith('chrome-extension://') || origin.startsWith('moz-extension://')) {
     res.setHeader('Access-Control-Allow-Origin', origin);
     res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-Gemini-Api-Key');
   }
   return res.status(204).end();
 });
@@ -296,11 +298,14 @@ app.post('/api/social/generate', async (req, res) => {
     res.setHeader('Access-Control-Allow-Origin', origin);
   }
 
-  const ai = getGeminiClient();
+  const requestKey = req.get('X-Gemini-Api-Key') || '';
+  if (requestKey && (requestKey.length > 512 || !/^[\x21-\x7e]+$/.test(requestKey))) {
+    return res.status(400).json({ error: 'The Gemini API key format is invalid. Check it in Settings.' });
+  }
+  const ai = getGeminiClient(requestKey);
   if (!ai) {
     return res.status(503).json({
-      error:
-        'Gemini API key is not configured on the server yet. Open Settings > Secrets in the Google AI Studio workspace (outside this app) and add GEMINI_API_KEY.',
+      error: 'Add your Gemini API key in Settings before generating posts.',
     });
   }
 
